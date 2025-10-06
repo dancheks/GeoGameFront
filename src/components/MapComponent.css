@@ -1,0 +1,67 @@
+/* MapComponent.css */
+
+/* Внешний контейнер — статичный "якорь" для Leaflet */
+.bounce-marker {
+    width: 25px;
+    height: 41px;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Внутренний элемент — сам маркер с анимацией */
+.bounce-marker::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 41px;
+    background-image: url('https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    /* Начальное состояние — как в bounce-анимации */
+    transform: scale(0.2) translateY(100px);
+    animation: bounce 0.8s cubic-bezier(0.3, 0.8, 0.7, 1.2) forwards;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(0.2) translateY(100px);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) translateY(-20px);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(0.95) translateY(0);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.bounce-marker::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 5px;
+    width: 20px;
+    height: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0;
+    animation: shadow-bounce 0.8s cubic-bezier(0.3, 0.8, 0.7, 1.2) forwards;
+}
+
+@keyframes shadow-bounce {
+    0% { opacity: 0; transform: scale(0.2); }
+    50% { opacity: 0.4; transform: scale(1.1); }
+    100% { opacity: 0.2; transform: scale(1); }
+}
